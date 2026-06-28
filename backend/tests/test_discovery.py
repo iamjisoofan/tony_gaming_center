@@ -28,3 +28,11 @@ def test_get_game_returns_match_or_none(games_dir: Path):
 
     assert get_game(games_dir, "snake").id == "snake"
     assert get_game(games_dir, "missing") is None
+
+
+def test_skips_game_whose_id_mismatches_dirname(games_dir: Path):
+    make_game(games_dir, "snake", id="cobra")
+
+    games = discover_games(games_dir)
+
+    assert games == []

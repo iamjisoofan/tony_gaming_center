@@ -46,5 +46,5 @@ def launch(game_id: str, games: Path = Depends(games_dir)):
     try:
         launch_game(games, game)
     except FileNotFoundError as exc:
-        raise HTTPException(status_code=500, detail=str(exc))
+        raise HTTPException(status_code=500, detail="failed to launch game")
     return {"status": "launched"}

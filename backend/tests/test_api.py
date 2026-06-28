@@ -43,3 +43,22 @@ def test_launch_ok(client, monkeypatch):
 
     assert resp.status_code == 200
     assert resp.json() == {"status": "launched"}
+
+
+def test_thumbnail_404_when_no_thumbnail(client):
+    c, d = client
+    make_game(d, "snake")
+
+    resp = c.get("/api/games/snake/thumbnail")
+
+    assert resp.status_code == 404
+
+
+def test_thumbnail_served_when_present(client):
+    c, d = client
+    game_dir = make_game(d, "snake", thumbnail="thumb.png")
+    (game_dir / "thumb.png").write_bytes(b"fake-png-data")
+
+    resp = c.get("/api/games/snake/thumbnail")
+
+    assert resp.status_code == 200

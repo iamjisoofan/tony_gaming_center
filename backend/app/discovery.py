@@ -6,10 +6,13 @@ from app.models import Game
 
 def discover_games(games_dir: Path) -> list[Game]:
     games: list[Game] = []
-    for manifest in sorted(games_dir.glob("*/game.json")):
+    for manifest in games_dir.glob("*/game.json"):
         try:
             data = json.loads(manifest.read_text())
-            games.append(Game(**data))
+            game = Game(**data)
+            if game.id != manifest.parent.name:
+                continue
+            games.append(game)
         except (json.JSONDecodeError, ValueError):
             continue
     return sorted(games, key=lambda g: g.id)
